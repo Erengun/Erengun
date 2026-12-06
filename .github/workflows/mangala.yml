@@ -73,3 +73,21 @@ jobs:
           fi
           gh issue comment "$ISSUE" --repo "$REPO" --body-file reply.md
           gh issue close "$ISSUE" --repo "$REPO"
+
+      - name: Keep the move picture in the issue working
+        # The picture links to a frame on main, and old frames are pruned
+        # after every move. Point it at the commit that added the frame.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue view "$ISSUE" --repo "$REPO" --json body -q .body > body.md
+          FRAME=$(grep -oE "/main/mangala/frames/[A-Za-z0-9._-]+\.svg" body.md | head -1 | sed 's#^/main/##')
+          [ -n "$FRAME" ] || exit 0
+          git fetch -q --unshallow origin main 2>/dev/null || git fetch -q origin main
+          SHA=$(git log -1 --format=%H --diff-filter=A origin/main -- "$FRAME")
+          [ -n "$SHA" ] || exit 0
+          sed "s#/$REPO/main/mangala/frames/#/$REPO/$SHA/mangala/frames/#g" body.md > pinned.md
+          gh issue edit "$ISSUE" --repo "$REPO" --body-file pinned.md

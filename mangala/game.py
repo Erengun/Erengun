@@ -236,7 +236,7 @@ def move_link(state, i):
     pic = frame("pick", art().board_svg(
         **board_args(state), circle=i,
         caption=f"Player {p}, pit {k}: {what}"))
-    body = (f"### 👇 Press **Submit new issue** to play this move\n\n"
+    body = (f"### 👇 Submit this issue to play this move\n\n"
             f"![Your move: Player {p} pit {k}]({RAW}/main/{pic})\n\n"
             f"**Player {p}, pit {k}**: {what}.\n\n"
             "A bot plays it in about half a minute and replies here with the "
@@ -295,7 +295,7 @@ def status_line(state):
     w = state["winner"]
     a, b = state["pits"][6], state["pits"][13]
     result = "🤝 It's a draw" if w == 0 else f"🏆 <b>Player {w} wins</b>"
-    new = issue_link("mangala|new", "### 👇 Press **Submit new issue** to start a new game")
+    new = issue_link("mangala|new", "### 👇 Submit this issue to start a new game")
     return f'{result}, {a} to {b}. <a href="{new}"><b>Start a new game</b></a>'
 
 
