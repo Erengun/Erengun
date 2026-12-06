@@ -34,3 +34,6 @@ jobs:
           plugin_notable_from: all
           plugin_notable_types: commit, pull_request, issue
           plugin_notable_repositories: yes
+          plugin_notable_skipped: |
+            @use.patterns
+            DevOpen-io/*

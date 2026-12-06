@@ -1,4 +1,4 @@
-# Hi, I'm Eren 👋
+# Yo 👋, I'm Eren 
 
 Software developer and open-source contributor. I start from the problem, not the language: C at [École 42](https://42.fr/en/what-is-42/42-program-explained/), then Dart, Go and Rust, now applied AI and forward deployed engineering (FDE). Lately I'm building a supervision agent, where Claude Code and Codex do the work and an independent QA layer checks it.
 
