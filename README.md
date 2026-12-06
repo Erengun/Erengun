@@ -10,6 +10,8 @@ Software developer and open-source contributor. I start from the problem, not th
 - **[Elek](https://github.com/Erengun/elek)**: makes Dart test loops up to 107× faster
 - **[Rider](https://github.com/Erengun/Rider)**: Go CLI that renames and rebrands a Flutter app in one command
 
+![Metrics](/github-metrics.svg)
+
 <!-- MANGALA:START -->
 <a id="mangala"></a>
 ### Did you know a README can be alive? Try Mangala 👇
@@ -46,7 +48,5 @@ Software developer and open-source contributor. I start from the problem, not th
 
 </details>
 <!-- MANGALA:END -->
-
-![Metrics](/github-metrics.svg)
 
 ![:name](https://count.getloli.com/@Erengun?name=counter&theme=rule34&padding=6&offset=0&align=top&scale=0.5&pixelated=1&darkmode=1)
