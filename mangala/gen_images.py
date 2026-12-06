@@ -251,21 +251,12 @@ def mark_ring(ring, dot_x, dot_y, mark):
               f'stroke="{MARK_EDGE}" stroke-width="1.2"/>')
 
 
-def pit(n, on, mark=None):
-    cx, cy, R = 40, 37, 29
-    seed = n * 7 + (3 if on else 0) + {"from": 1, "land": 2}.get(mark, 0)
-
+def _pit_static(on, mark, cx=40, cy=37, R=29):
+    """Everything of a pit except its stones and count: lip, playable glow,
+    carved hollow and last-move mark, in 80x90 tile coordinates."""
     def circ(r):
         return lambda attrs: f'<circle cx="{cx}" cy="{cy}" r="{r}" {attrs}/>'
 
-    if STYLE == "tile":
-        base = slab(80, 90, 6)
-    else:   # a carved wooden cup on a transparent background
-        base = (f'<circle cx="{cx}" cy="{cy}" r="{R + 6}" fill="url(#oak)"/>'
-                f'<circle cx="{cx}" cy="{cy}" r="{R + 6}" fill="#000" '
-                f'filter="url(#grain)"/>'
-                f'<circle cx="{cx}" cy="{cy}" r="{R + 5.4}" fill="none" '
-                f'stroke="#3f3023" stroke-width="1.4"/>')
     # light catching the outer lip at the bottom of the carving
     lip = (f'<path d="M{cx - R + 3},{cy + 9} A{R + 1.5},{R + 1.5} 0 0 0 '
            f'{cx + R - 3},{cy + 9}" fill="none" stroke="#e6d3b5" '
@@ -277,13 +268,31 @@ def pit(n, on, mark=None):
                 f'filter="url(#glow)"/></g>'
                 f'<circle cx="{cx}" cy="{cy}" r="{R + 2.6}" fill="none" '
                 f'stroke="{GOLD_DEEP}" stroke-width="2.6"/>')
+    return (f'{lip}{ring}{hollow(circ(R))}'
+            f'{mark_ring(circ(R - 2.2), cx, cy - R + 2.2, mark)}')
+
+
+def _pit_stones(n, on, seed, cx=40, cy=37, R=29):
+    return bowl_pebbles(n, cx, cy + 1.5, R - 1, seed) + badge(cx, 79, n, on)
+
+
+def pit(n, on, mark=None, chip=None):
+    cx, cy, R = 40, 37, 29
+    seed = n * 7 + (3 if on else 0) + {"from": 1, "land": 2}.get(mark, 0)
+
+    if STYLE == "tile":
+        base = slab(80, 90, 6)
+    else:   # a carved wooden cup on a transparent background
+        base = (f'<circle cx="{cx}" cy="{cy}" r="{R + 6}" fill="url(#oak)"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{R + 6}" fill="#000" '
+                f'filter="url(#grain)"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{R + 5.4}" fill="none" '
+                f'stroke="#3f3023" stroke-width="1.4"/>')
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" '
         f'viewBox="0 0 80 90">{defs(seed, 80, 90, GLOW if on else "")}'
-        f'{base}{lip}{ring}{hollow(circ(R))}'
-        f'{mark_ring(circ(R - 2.2), cx, cy - R + 2.2, mark)}'
-        f'{bowl_pebbles(n, cx, cy + 1.5, R - 1, n)}'
-        f'{badge(cx, 79, n, on)}</svg>')
+        f'{base}{_pit_static(on, mark)}{_pit_stones(n, on, n)}'
+        f'{chip_svg(chip, cx, 1.5) if chip else ""}</svg>')
 
 
 def leaf_panel(x, y, w, h):
@@ -307,21 +316,17 @@ def leaf_panel(x, y, w, h):
             f'stroke="#e6d3b5" stroke-opacity=".35" stroke-width="1"/>')
 
 
-def store(n, mark=None):
-    seed = 500 + n * 3 + (1 if mark else 0)
-    tx, ty, tw, th, rx = 12, 44, 56, 130, 8
+STORE_TROUGH = (12, 44, 56, 130, 8)   # x, y, w, h, rx in 80x200 coordinates
+
+
+def _store_static(mark):
+    tx, ty, tw, th, rx = STORE_TROUGH
 
     def rect(d):
         return lambda attrs: (f'<rect x="{tx + d}" y="{ty + d}" '
                               f'width="{tw - 2 * d}" height="{th - 2 * d}" '
                               f'rx="{rx - d / 2}" {attrs}/>')
 
-    base = slab(80, 200, 6) if STYLE == "tile" else (
-        f'<rect x="4" y="4" width="72" height="192" rx="10" fill="url(#oak)"/>'
-        f'<rect x="4" y="4" width="72" height="192" rx="10" fill="#000" '
-        f'filter="url(#grain)"/>'
-        f'<rect x="4.7" y="4.7" width="70.6" height="190.6" rx="10" '
-        f'fill="none" stroke="#3f3023" stroke-width="1.4"/>')
     lip = (f'<path d="M{tx + 4},{ty + th + 1.5} L{tx + tw - 4},{ty + th + 1.5}" '
            f'stroke="#e6d3b5" stroke-opacity=".45" stroke-width="1.4"/>')
     mark_svg = ""
@@ -329,26 +334,536 @@ def store(n, mark=None):
         mark_svg = (rect(2.2)(f'fill="none" stroke="{MARK}" stroke-width="2.4"')
                     + f'<circle cx="40" cy="{ty + 2.2}" r="4.2" fill="{MARK}" '
                       f'stroke="{MARK_EDGE}" stroke-width="1.2"/>')
+    return leaf_panel(16, 10, 48, 28) + lip + hollow(rect(0)) + mark_svg
+
+
+def _store_stones(n):
+    tx, ty, tw, th, _ = STORE_TROUGH
+    return (trough_pebbles(n, 40, ty + th / 2 + 1, tw / 2 - 2, th / 2 - 3,
+                           100 + n)
+            + badge(40, 187, n, False))
+
+
+def store(n, mark=None):
+    seed = 500 + n * 3 + (1 if mark else 0)
+    base = slab(80, 200, 6) if STYLE == "tile" else (
+        f'<rect x="4" y="4" width="72" height="192" rx="10" fill="url(#oak)"/>'
+        f'<rect x="4" y="4" width="72" height="192" rx="10" fill="#000" '
+        f'filter="url(#grain)"/>'
+        f'<rect x="4.7" y="4.7" width="70.6" height="190.6" rx="10" '
+        f'fill="none" stroke="#3f3023" stroke-width="1.4"/>')
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="160" '
         f'viewBox="0 0 80 200">{defs(seed, 80, 200)}'
-        + base + leaf_panel(16, 10, 48, 28) + lip + hollow(rect(0))
-        + mark_svg
-        + trough_pebbles(n, 40, ty + th / 2 + 1, tw / 2 - 2, th / 2 - 3,
-                         100 + n)
-        + badge(40, 187, n, False) + "</svg>")
+        + base + _store_static(mark) + _store_stones(n) + "</svg>")
+
+
+# ------------------------------------------------------------ public API ---
+
+def pit_svg(n, on=False, mark=None, chip=None):
+    """One pit tile (80x90 art shown at 64px). mark: None/"from"/"land".
+    chip: short move preview such as "+1 ↻", "+5", "↻", "🏁" or "·"."""
+    return pit(int(n), bool(on), mark, chip)
+
+
+def store_svg(n, land=False):
+    """One store tile (80x200 art shown at 64px)."""
+    return store(int(n), "land" if land else None)
+
+
+# ----------------------------------------------------------------- chips ---
+
+CHIP_GOOD = ("#f4e6c4", "#2b1a0b", "#7a5530")    # fill, ink, edge: bone inlay
+CHIP_NONE = ("#2f241b", "#cdb99c", "#8c7459")    # dark carved, muted ink
+
+
+def _chip_icon(tok, x, y, ink):
+    """Draw ↻ and 🏁 as paths so they look the same everywhere.
+    (x, y) is the left edge / vertical centre. Returns (svg, width)."""
+    if tok == "↻":
+        r = 4.6
+        cx, cy = x + r + .6, y
+        a0, a1 = math.radians(-60), math.radians(235)
+        sx, sy = cx + r * math.cos(a0), cy + r * math.sin(a0)
+        ex, ey = cx + r * math.cos(a1), cy + r * math.sin(a1)
+        return (f'<path d="M{sx:.1f},{sy:.1f} A{r},{r} 0 1 1 {ex:.1f},{ey:.1f}" '
+                f'fill="none" stroke="{ink}" stroke-width="2" '
+                f'stroke-linecap="round"/>'
+                f'<path d="M{sx - 3.6:.1f},{sy - 1.6:.1f} L{sx + .9:.1f},'
+                f'{sy - .2:.1f} L{sx - 1.1:.1f},{sy + 4:.1f} Z" fill="{ink}"/>',
+                2 * r + 1.6)
+    if tok == "🏁":
+        px, top = x + 1, y - 6
+        cells = "".join(
+            f'<rect x="{px + 1.2 + c * 2.6:.1f}" y="{top + r * 2.6:.1f}" '
+            f'width="2.6" height="2.6" fill="{ink}"/>'
+            for r in range(3) for c in range(3) if (r + c) % 2 == 0)
+        return (f'<rect x="{px + 1.2}" y="{top}" width="7.8" height="7.8" '
+                f'fill="#fffaf0" stroke="{ink}" stroke-width=".8"/>{cells}'
+                f'<path d="M{px},{top - .6} L{px},{y + 6.4}" stroke="{ink}" '
+                f'stroke-width="1.6" stroke-linecap="round"/>', 10.5)
+    if tok == "·":
+        return (f'<circle cx="{x + 3}" cy="{y}" r="2.3" fill="{ink}"/>', 6)
+    w = 7.6 * len(tok)
+    return (f'<text x="{x + w / 2:.1f}" y="{y + 4.6:.1f}" font-family="{FONT}" '
+            f'font-size="13.5" font-weight="800" fill="{ink}" '
+            f'text-anchor="middle">{_esc(tok)}</text>', w)
+
+
+def _esc(t):
+    return (str(t).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def chip_svg(text, cx, top):
+    """A small inlaid pill centred at cx with its top edge at `top`."""
+    toks = str(text).split()
+    if not toks:
+        return ""
+    good = toks != ["·"]
+    fill, ink, edge = CHIP_GOOD if good else CHIP_NONE
+    h, gap, pad = 17, 3, 6
+    parts, x, y = [], 0.0, top + h / 2
+    for k, tok in enumerate(toks):
+        svg, w = _chip_icon(tok, x, y, ink)
+        parts.append((svg, w))
+        x += w + gap
+    inner = x - gap
+    w = max(h, inner + 2 * pad)
+    left = cx - w / 2
+    shift = left + (w - inner) / 2
+    return (f'<g><rect x="{left:.1f}" y="{top + 1.2:.1f}" width="{w:.1f}" '
+            f'height="{h}" rx="{h / 2}" fill="#1c130b" fill-opacity=".45"/>'
+            f'<rect x="{left:.1f}" y="{top}" width="{w:.1f}" height="{h}" '
+            f'rx="{h / 2}" fill="{fill}" stroke="{edge}" stroke-width="1.1"/>'
+            f'<g transform="translate({shift:.1f} 0)">'
+            + "".join(s for s, _ in parts) + "</g></g>")
+
+
+# ----------------------------------------------------------- whole board ---
+#
+# One continuous slab, laid out like the README table:
+#
+#     [P2 store] 12 11 10  9  8  7 [P1 store]
+#                 0  1  2  3  4  5
+#
+# Pits and stores reuse the tile art in their own 80x90 / 80x200 frames,
+# translated into place; all ids live in one shared <defs>.
+
+BOARD_W, MARGIN, CELL = 712, 14, 84
+ROW_TOP, ROW_BOT, BAND = 30, 140, 30
+SLAB_H = 260
+CAPTION_H = 40
+
+
+def _cell(i):
+    """Top-left of the 80-wide frame of index i (pit or store)."""
+    if i == 13:
+        return MARGIN, ROW_TOP
+    if i == 6:
+        return BOARD_W - MARGIN - 80, ROW_TOP
+    col, y = (i, ROW_BOT) if i < 6 else (12 - i, ROW_TOP)
+    return MARGIN + 80 + 10 + col * CELL + 2, y
+
+
+def _centre(i):
+    x, y = _cell(i)
+    if i in (6, 13):
+        tx, ty, tw, th, _ = STORE_TROUGH
+        return x + 40, y + ty + th / 2
+    return x + 40, y + 37
+
+
+def _pit_seed(i, n):
+    return n * 7 + (i % 3) * 1000
+
+
+def _board_defs(extra=""):
+    return defs(11, BOARD_W, SLAB_H, GLOW + extra)
+
+
+def _board_base(height):
+    """Slab, centre groove, P1/P2 labels and all carved hollows (empty)."""
+    lx, rx = _cell(13)[0] + 40, _cell(6)[0] + 40
+    g0, g1 = _cell(12)[0] - 4, _cell(7)[0] + 84
+    gy = (ROW_TOP + 90 + ROW_BOT) / 2
+    label = (lambda x, y, t: f'<text x="{x}" y="{y}" font-family="{FONT}" '
+             f'font-size="15" font-weight="800" letter-spacing="1.5" '
+             f'fill="#e6d3b5" fill-opacity=".4" text-anchor="middle">{t}'
+             f'</text><text x="{x}" y="{y - 1}" font-family="{FONT}" '
+             f'font-size="15" font-weight="800" letter-spacing="1.5" '
+             f'fill="#24180e" fill-opacity=".92" text-anchor="middle">{t}'
+             f'</text>')
+    return (slab(BOARD_W, height, 14)
+            + f'<path d="M{g0},{gy} L{g1},{gy}" stroke="#2e2117" '
+              f'stroke-opacity=".7" stroke-width="1.6"/>'
+            + f'<path d="M{g0},{gy + 1.6} L{g1},{gy + 1.6}" stroke="#e6d3b5" '
+              f'stroke-opacity=".25" stroke-width="1"/>'
+            + label(lx, 22, "P2") + label(rx, SLAB_H - 9, "P1"))
+
+
+def _at(i, body):
+    x, y = _cell(i)
+    return f'<g transform="translate({x} {y})">{body}</g>'
+
+
+def _caption(text, height):
+    if not text:
+        return ""
+    y0 = SLAB_H - 2
+    w = BOARD_W - 2 * MARGIN
+    size = 15
+    est = sum(.62 if ord(c) < 128 else 1.1 for c in str(text)) * size
+    fit = (f' textLength="{w - 28}" lengthAdjust="spacingAndGlyphs"'
+           if est > w - 28 else "")
+    return (f'<rect x="{MARGIN}" y="{y0}" width="{w}" height="{height - y0 - 8}" '
+            f'rx="7" fill="#20160e" fill-opacity=".62" stroke="#2e2117" '
+            f'stroke-width="1"/>'
+            f'<path d="M{MARGIN + 6},{height - 8.5} L{BOARD_W - MARGIN - 6},'
+            f'{height - 8.5}" stroke="#e6d3b5" stroke-opacity=".3"/>'
+            f'<text x="{BOARD_W / 2}" y="{(y0 + height - 8) / 2 + 5.2:.1f}" '
+            f'font-family="{FONT}" font-size="{size}" font-weight="600" '
+            f'fill="#f3eadb" text-anchor="middle"{fit}>{_esc(text)}</text>')
+
+
+FOCUS, FOCUS_EDGE = "#fffaf0", "#1a120b"
+
+
+FOCUS_R = 35
+
+
+def _focus_ring(i):
+    """Bold pulsing ring just outside the carving: 'this is your move'."""
+    cx, cy = _centre(i)
+    R = FOCUS_R
+    return (f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" '
+            f'stroke="{FOCUS_EDGE}" stroke-opacity=".8" stroke-width="8"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" '
+            f'stroke="{FOCUS}" stroke-width="4"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{FOCUS}" '
+            f'stroke-width="3"><animate attributeName="r" values="{R};{R + 7}" '
+            f'dur="1.4s" repeatCount="indefinite"/><animate '
+            f'attributeName="stroke-opacity" values=".9;0" dur="1.4s" '
+            f'repeatCount="indefinite"/></circle>')
+
+
+def _focus_arrow(i):
+    """An arrow from the outer band pointing at pit i."""
+    cx, cy = _centre(i)
+    if 7 <= i <= 12:    # top row: from the top band, pointing down
+        tip, base, d = cy - FOCUS_R - 4, 1.5, 1
+    else:               # bottom row: from below the count, pointing up
+        tip, base, d = SLAB_H - 28, SLAB_H - 2, -1
+    h = 11
+    arrow = (f'M{cx},{tip} L{cx + 12},{tip - d * h} L{cx + 5},{tip - d * h} '
+             f'L{cx + 5},{base} L{cx - 5},{base} L{cx - 5},{tip - d * h} '
+             f'L{cx - 12},{tip - d * h} Z')
+    bob = (f'<animateTransform attributeName="transform" type="translate" '
+           f'values="0 0;0 {-d * 3};0 0" dur="1.4s" repeatCount="indefinite"/>')
+    return (f'<g><path d="{arrow}" fill="{FOCUS}" stroke="{FOCUS_EDGE}" '
+            f'stroke-width="2.2" stroke-linejoin="round"/>{bob}</g>')
+
+
+def board_svg(pits, playable=(), marks=None, chips=None, circle=None,
+              caption=None):
+    """The whole board as one carved slab (712 px wide).
+
+    pits: 14 counts. playable: indices with the amber glow. marks: {i:
+    "from"|"land"}. chips: {i: "+1 ↻"}. circle: index to emphasise as the
+    chosen move. caption: text in a band under the board."""
+    pits = [int(v) for v in pits]
+    playable = set(playable or ())
+    marks = dict(marks or {})
+    chips = dict(chips or {})
+    height = SLAB_H + (CAPTION_H if caption else 0)
+    order = list(range(12, 6, -1)) + list(range(6))
+    body = [_at(i, _store_static(marks.get(i))) for i in (13, 6)]
+    body += [_at(i, _pit_static(i in playable, marks.get(i))) for i in order]
+    if circle is not None:
+        body.append(_focus_ring(int(circle)))
+    body += [_at(i, _store_stones(pits[i])) for i in (13, 6)]
+    body += [_at(i, _pit_stones(pits[i], i in playable,
+                                _pit_seed(i, pits[i]))) for i in order]
+    for i, text in sorted(chips.items()):
+        if text and i not in (6, 13):
+            body.append(_at(i, chip_svg(text, 40, 1.5)))
+    if circle is not None:
+        body.append(_focus_arrow(int(circle)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{BOARD_W}" '
+            f'height="{height}" viewBox="0 0 {BOARD_W} {height}">'
+            + _board_defs() + _board_base(height) + "".join(body)
+            + _caption(caption, height) + "</svg>")
+
+
+# ---------------------------------------------------------------- replay ---
+
+DROP, HOLD = .35, 2.5
+
+
+def _fmt(v):
+    return f"{v:.4f}".rstrip("0").rstrip(".") or "0"
+
+
+class _Timeline:
+    """Collects timed changes, then emits SMIL animations over one loop."""
+
+    def __init__(self):
+        self.total = 0.0
+
+    def discrete_vis(self, windows):
+        """visibility animation, visible inside the [start, end) windows."""
+        pts = [(0.0, "hidden")]
+        for a, b in sorted(windows):
+            pts += [(a, "visible"), (b, "hidden")]
+        return self._discrete("visibility", pts)
+
+    def _discrete(self, attr, pts):
+        merged = []
+        for t, v in sorted(pts, key=lambda p: p[0]):
+            t = max(0.0, min(t, self.total)) / self.total
+            if merged and abs(merged[-1][0] - t) < 1e-6:
+                merged[-1] = (merged[-1][0], v)
+            else:
+                merged.append((t, v))
+        return (f'<animate attributeName="{attr}" calcMode="discrete" '
+                f'values="{";".join(v for _, v in merged)}" '
+                f'keyTimes="{";".join(_fmt(t) for t, _ in merged)}" '
+                f'dur="{_fmt(self.total)}s" repeatCount="indefinite"/>')
+
+    def linear(self, attr, pts, transform=False):
+        """pts: (time, value-string) with linear interpolation between."""
+        merged = []
+        for t, v in sorted(pts, key=lambda p: p[0]):
+            t = max(0.0, min(t, self.total)) / self.total
+            if merged and t - merged[-1][0] < 1e-5:
+                t = merged[-1][0] + 1e-5
+            merged.append((min(t, 1.0), v))
+        if merged[0][0] > 0:
+            merged.insert(0, (0.0, merged[0][1]))
+        if merged[-1][0] < 1:
+            merged.append((1.0, merged[-1][1]))
+        tag = "animateTransform" if transform else "animate"
+        extra = ' type="translate"' if transform else ""
+        return (f'<{tag} attributeName="{attr}"{extra} '
+                f'values="{";".join(v for _, v in merged)}" '
+                f'keyTimes="{";".join(_fmt(t) for t, _ in merged)}" '
+                f'dur="{_fmt(self.total)}s" repeatCount="indefinite"/>')
+
+
+def _flat_stones(k, seed, r=6.2):
+    """A small cluster of simplified pebbles (for things in motion)."""
+    rnd = random.Random(seed)
+    spots = [(0, 0), (-8, 3), (7, 4), (-2, -6), (5, -5)][:max(1, min(k, 5))]
+    return "".join(
+        f'<ellipse cx="{x}" cy="{y}" rx="{r * 1.12:.1f}" ry="{r * .86:.1f}" '
+        f'fill="url(#p{rnd.randrange(len(PEBBLES))})" stroke="#24180e" '
+        f'stroke-opacity=".5" stroke-width=".8"/>' for x, y in spots)
+
+
+def replay_svg(before, steps, after, caption=None):
+    """Animated replay of one move (SMIL, loops). The un-animated frame is
+    the AFTER position. steps: ("pick", i, n), ("drop", i),
+    ("capture", src, store, n), ("sweep", indices, store, n)."""
+    before = [int(v) for v in before]
+    after = [int(v) for v in after]
+    counts = list(before)
+    hist = {i: [(0.0, before[i])] for i in range(14)}
+    hand_pos, hand_op, hand_n = [], [(0.0, "0")], []
+    flights = []          # (t0, t1, from_xy, to_xy, n, seed)
+    marks_t = {"from": None, "land": None}
+    t = .9                # show the starting position first
+    pos, holding, visible = None, 0, False
+
+    def hover(i):
+        x, y = _centre(i)
+        return x, y - 6
+
+    def set_count(i, v, when):
+        counts[i] = max(0, v)
+        hist[i].append((when, counts[i]))
+
+    def hide_hand(when):
+        nonlocal visible
+        if visible:
+            hand_op.extend([(when, "1"), (when + .2, "0")])
+            visible = False
+            return .25
+        return 0
+
+    for ev in steps:
+        kind = ev[0]
+        if kind == "pick":
+            i, n = int(ev[1]), int(ev[2])
+            if marks_t["from"] is None:
+                marks_t["from"] = i
+            x, y = hover(i)
+            if not visible:
+                hand_op.extend([(t, "0"), (t + .2, "1")])
+                hand_pos.append((t, f"{x:.1f} {y + 8:.1f}"))
+                visible = True
+            elif pos != (x, y):
+                hand_pos.append((t, f"{pos[0]:.1f} {pos[1]:.1f}"))
+            hand_pos.append((t + .3, f"{x:.1f} {y:.1f}"))
+            set_count(i, counts[i] - n, t + .15)
+            holding = n
+            hand_n.append((t + .15, holding))
+            pos = (x, y)
+            t += .5
+        elif kind == "drop":
+            i = int(ev[1])
+            x, y = hover(i)
+            if pos is None:
+                pos = (x, y)
+            arrive = t + .24
+            hand_pos.append((t, f"{pos[0]:.1f} {pos[1]:.1f}"))
+            if pos != (x, y):
+                mx, my = (pos[0] + x) / 2, min(pos[1], y) - 16
+                hand_pos.append((t + .12, f"{mx:.1f} {my:.1f}"))
+            hand_pos.append((arrive, f"{x:.1f} {y:.1f}"))
+            pos = (x, y)
+            set_count(i, counts[i] + 1, arrive)
+            holding = max(0, holding - 1)
+            hand_n.append((arrive, holding))
+            marks_t["land"] = (i, arrive)
+            t += DROP
+        elif kind in ("capture", "sweep"):
+            t += hide_hand(t)
+            store_i, n = int(ev[2]), int(ev[3])
+            srcs = [int(ev[1])] if kind == "capture" else \
+                [int(j) for j in ev[1] if counts[int(j)] > 0]
+            dur = .8
+            stagger = .12
+            for k, src in enumerate(srcs):
+                got = n if kind == "capture" else counts[src]
+                t0 = t + .05 + k * stagger
+                set_count(src, counts[src] - got, t0)
+                flights.append((t0, t0 + dur, _centre(src),
+                                _centre(store_i), got, src * 31 + store_i))
+            end = t + .05 + (len(srcs) - 1) * stagger + dur
+            set_count(store_i, counts[store_i] + n, end)
+            t = end + .25
+    t += hide_hand(t + .1) + .1
+    for i in range(14):
+        if counts[i] != after[i]:
+            set_count(i, after[i], t)
+    T = _Timeline()
+    T.total = t + HOLD
+
+    # --- stones: one shared arrangement per (kind, count), placed by <use>
+    used = {}
+    layers = []
+    for i in range(14):
+        segs = []
+        for k, (ts, v) in enumerate(hist[i]):
+            te = hist[i][k + 1][0] if k + 1 < len(hist[i]) else T.total
+            if te > ts:
+                segs.append((ts, te, v))
+        by_value = {}
+        for ts, te, v in segs:
+            by_value.setdefault(v, []).append((ts, te))
+        x, y = _cell(i)
+        for v, wins in sorted(by_value.items()):
+            if i in (6, 13):
+                key = ("s", v, 0)
+            else:
+                key = ("p", v, i % 3)
+            used[key] = True
+            ref = f"{key[0]}{v}_{key[2]}"
+            final = v == after[i]
+            layers.append(
+                f'<use href="#{ref}" x="{x}" y="{y}" '
+                f'visibility="{"visible" if final else "hidden"}">'
+                f'{T.discrete_vis(wins)}</use>')
+    stone_defs = []
+    for kind, v, var in sorted(used):
+        if kind == "s":
+            body = _store_stones(v)
+        else:
+            body = _pit_stones(v, False, _pit_seed(var, v))
+        stone_defs.append(f'<g id="{kind}{v}_{var}">{body}</g>')
+
+    # --- static board with last-move marks
+    marks = {}
+    if marks_t["from"] is not None:
+        marks[marks_t["from"]] = "from"
+    statics = [_at(13, _store_static(None)), _at(6, _store_static(None))]
+    for i in list(range(12, 6, -1)) + list(range(6)):
+        statics.append(_at(i, _pit_static(False, marks.get(i))))
+    land = ""
+    if marks_t["land"]:
+        li, lt = marks_t["land"]
+        lx, ly = _cell(li)
+        if li in (6, 13):
+            tx, ty, tw, th, rx = STORE_TROUGH
+            ring = (f'<rect x="{tx + 2.2}" y="{ty + 2.2}" width="{tw - 4.4}" '
+                    f'height="{th - 4.4}" rx="{rx - 1.1}" fill="none" '
+                    f'stroke="{MARK}" stroke-width="2.4"/>'
+                    f'<circle cx="40" cy="{ty + 2.2}" r="4.2" fill="{MARK}" '
+                    f'stroke="{MARK_EDGE}" stroke-width="1.2"/>')
+        else:
+            ring = (f'<circle cx="40" cy="37" r="{29 - 2.2}" fill="none" '
+                    f'stroke="{MARK}" stroke-width="2.4"/>'
+                    f'<circle cx="40" cy="{37 - 29 + 2.2}" r="4.2" '
+                    f'fill="{MARK}" stroke="{MARK_EDGE}" stroke-width="1.2"/>')
+        land = (f'<g transform="translate({lx} {ly})" visibility="visible">'
+                f'{ring}{T.discrete_vis([(lt, T.total)])}</g>')
+
+    # --- flying captures
+    fly = []
+    for t0, t1, (x0, y0), (x1, y1), n, seed in flights:
+        mx, my = (x0 + x1) / 2, max(36, min(y0, y1) - 40)
+        fly.append(
+            f'<g>'
+            + T.linear("transform", [(t0, f"{x0:.1f} {y0:.1f}"),
+                                     ((t0 + t1) / 2, f"{mx:.1f} {my:.1f}"),
+                                     (t1, f"{x1:.1f} {y1:.1f}")], True)
+            + f'<g opacity="0">{T._discrete("opacity", [(0, "0"), (t0, "1"), (t1, "0")])}'
+            + _flat_stones(n, seed)
+            + f'<rect x="-15" y="-31" width="30" height="18" rx="9" '
+              f'fill="{GOLD}" stroke="#2e1b05" stroke-width="1.2"/>'
+              f'<text x="0" y="-17.4" font-family="{FONT}" font-size="13" '
+              f'font-weight="800" fill="#2e1b05" text-anchor="middle">+{n}'
+              f'</text></g></g>')
+
+    # --- the hand: a few stones plus a "how many left" bubble
+    hand = ""
+    if hand_pos:
+        counts_svg = []
+        for k, (ts, v) in enumerate(hand_n):
+            te = hand_n[k + 1][0] if k + 1 < len(hand_n) else T.total
+            if v <= 0 or te <= ts:
+                continue
+            counts_svg.append(
+                f'<g visibility="hidden">{T.discrete_vis([(ts, te)])}'
+                f'<circle cx="15" cy="-14" r="10.5" fill="#2f241b" '
+                f'stroke="#f3eadb" stroke-width="1.4"/>'
+                f'<text x="15" y="-9.4" font-family="{FONT}" font-size="13" '
+                f'font-weight="800" fill="#f3eadb" text-anchor="middle">{v}'
+                f'</text></g>')
+        hand = (f'<g opacity="0">{T.linear("opacity", hand_op)}<g>'
+                + T.linear("transform", hand_pos, True)
+                + '<ellipse cx="2" cy="20" rx="17" ry="5" fill="#1c130b" '
+                  'fill-opacity=".35"/>'
+                + _flat_stones(3, 7, 7.4) + "".join(counts_svg) + "</g></g>")
+
+    height = SLAB_H + (CAPTION_H if caption else 0)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{BOARD_W}" '
+            f'height="{height}" viewBox="0 0 {BOARD_W} {height}">'
+            + _board_defs("".join(stone_defs)) + _board_base(height)
+            + "".join(statics) + "".join(layers) + land + "".join(fly)
+            + hand + _caption(caption, height) + "</svg>")
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for n in range(TOTAL + 1):
-        files = {f"store-{n}.svg": store(n),
-                 f"store-{n}-land.svg": store(n, "land")}
+        files = {f"store-{n}.svg": store_svg(n),
+                 f"store-{n}-land.svg": store_svg(n, True)}
         for mark in (None, "from", "land"):
             suffix = f"-{mark}" if mark else ""
-            files[f"pit-{n}{suffix}.svg"] = pit(n, False, mark)
+            files[f"pit-{n}{suffix}.svg"] = pit_svg(n, False, mark)
             if n:
-                files[f"pit-{n}{suffix}-on.svg"] = pit(n, True, mark)
+                files[f"pit-{n}{suffix}-on.svg"] = pit_svg(n, True, mark)
         for name, svg in files.items():
             with open(os.path.join(OUT, name), "w") as f:
                 f.write(svg + "\n")

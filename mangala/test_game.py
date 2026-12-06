@@ -129,14 +129,15 @@ class Previews(unittest.TestCase):
 class Issues(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        self._orig = game.STATE_FILE, game.README
+        self._orig = game.STATE_FILE, game.README, game.FRAMES
         game.STATE_FILE = os.path.join(self.dir, "state.json")
         game.README = os.path.join(self.dir, "README.md")
+        game.FRAMES = os.path.join(self.dir, "frames")
         with open(game.README, "w") as f:
             f.write(f"hi\n{game.START}\n{game.END}\nbye\n")
 
     def tearDown(self):
-        game.STATE_FILE, game.README = self._orig
+        game.STATE_FILE, game.README, game.FRAMES = self._orig
         shutil.rmtree(self.dir)
 
     def test_valid_move_updates_readme(self):
@@ -153,6 +154,41 @@ class Issues(unittest.TestCase):
         self.assertEqual((last["from"], last["land"]), (3, 6))
         self.assertNotIn("trace", game.load())
         self.assertIn("store-1-land.svg", open(game.README).read())
+
+    def test_steps_recorded_for_replay(self):
+        game.play("mangala|move 1|p1|4", "alice")
+        last = game.load()["last"]
+        self.assertEqual(last["steps"][0], ["pick", 3, 4])
+        self.assertEqual([s[1] for s in last["steps"][1:]], [3, 4, 5, 6])
+        self.assertEqual(last["after"], game.load()["pits"])
+        self.assertNotIn("steps", game.load()["history"][-1])
+        self.assertTrue(any(f.startswith("replay-") for f in os.listdir(game.FRAMES)))
+
+    def test_capture_and_sweep_steps(self):
+        s = board([1, 0, 0, 0, 0, 1], 0, [1, 1, 1, 1, 7, 1], 0)
+        game.apply_move(s, 1)
+        self.assertIn(("capture", 11, 6, 7), s["trace"]["steps"])
+        s = board([0, 0, 0, 0, 0, 1], 20, [3, 3, 3, 3, 3, 3], 9)
+        game.apply_move(s, 6)
+        self.assertEqual(s["trace"]["steps"][-1], ("sweep", [7, 8, 9, 10, 11, 12], 6, 18))
+
+    def test_comment_has_board_pinned_to_commit(self):
+        game.play("mangala|move 1|p1|1", "alice")
+        md = game.comment(game.load(), True, "Played.", "abc123")
+        self.assertIn("raw.githubusercontent.com/Erengun/Erengun/abc123/mangala/", md)
+        self.assertIn("mangala%7Cmove%202%7Cp2%7C", md)
+        self.assertIn("Back to the board", md)
+        self.assertIn("✅ Played.", md)
+
+    def test_frames_pruned(self):
+        game.play("mangala|move 1|p1|1", "alice")
+        first = set(os.listdir(game.FRAMES))
+        game.play("mangala|move 2|p2|1", "bob")
+        now = set(os.listdir(game.FRAMES))
+        self.assertTrue(first - now)            # old frames removed
+        readme = open(game.README).read()
+        for f in now:
+            self.assertTrue(f in readme or f.startswith("pick-"), f)
 
     def test_stale_and_wrong_side(self):
         game.play("mangala|move 1|p1|1", "alice")
