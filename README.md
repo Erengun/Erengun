@@ -1,14 +1,14 @@
 # Yo 👋, I'm Eren 
 
-Software developer and open-source contributor. I start from the problem, not the language: C at [École 42](https://42.fr/en/what-is-42/42-program-explained/), then Dart, Go and Rust, now applied AI and forward deployed engineering (FDE). Lately I'm building a supervision agent, where Claude Code and Codex do the work and an independent QA layer checks it.
+Software developer and open-source contributor. I start from the problem, not the language: C at [École 42](https://42.fr/en/what-is-42/42-program-explained/), then Dart, Go and Rust, now applied AI and forward deployed engineering (FDE). Lately I'm building [Öge](https://github.com/Erengun/oge), a supervision agent where Claude Code and Codex do the work and an independent QA layer checks it.
 
 <samp><a href="https://erengun.dev">website</a> · <a href="https://tr.linkedin.com/in/erengun">linkedin</a> · <a href="https://substack.com/@erengundev">substack</a></samp>
 
 **Open source**
 
+- **[Öge](https://github.com/Erengun/oge)**: runs your coding agent, checks the work, and brings you in only when your judgment is needed
 - **[Cached Network Image CE](https://github.com/Erengun/flutter_cached_network_image_ce)**: I maintain it; 175,000+ downloads a month
 - **[Elek](https://github.com/Erengun/elek)**: makes Dart test loops up to 107× faster
-- **[Rider](https://github.com/Erengun/Rider)**: Go CLI that renames and rebrands a Flutter app in one command
 
 ![Metrics](/github-metrics.svg)
 
@@ -48,5 +48,7 @@ Software developer and open-source contributor. I start from the problem, not th
 
 </details>
 <!-- MANGALA:END -->
+
+
 
 ![:name](https://count.getloli.com/@Erengun?name=counter&theme=rule34&padding=6&offset=0&align=top&scale=0.5&pixelated=1&darkmode=1)
