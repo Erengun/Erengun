@@ -1,7 +1,7 @@
 {
   "pits": [
-    4,
-    4,
+    5,
+    5,
     4,
     4,
     4,
@@ -12,19 +12,21 @@
     4,
     4,
     4,
-    4,
-    0
+    1,
+    1
   ],
-  "turn": 2,
-  "move": 2,
+  "turn": 1,
+  "move": 3,
   "winner": null,
   "last": {
-    "move": 1,
+    "move": 2,
     "user": "Erengun",
-    "player": 1,
+    "player": 2,
     "pit": 6,
     "notes": "",
-    "at": "2026-12-06T09:05:37+00:00"
+    "from": 12,
+    "land": 1,
+    "at": "2026-12-06T09:17:19+00:00"
   },
   "history": [
     {
@@ -34,6 +36,16 @@
       "pit": 6,
       "notes": "",
       "at": "2026-12-06T09:05:37+00:00"
+    },
+    {
+      "move": 2,
+      "user": "Erengun",
+      "player": 2,
+      "pit": 6,
+      "notes": "",
+      "from": 12,
+      "land": 1,
+      "at": "2026-12-06T09:17:19+00:00"
     }
   ],
   "games_finished": 0
