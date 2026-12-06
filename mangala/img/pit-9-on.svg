@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="72" viewBox="0 0 64 72"><defs>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a0612b"/><stop offset="1" stop-color="#7a4419"/>
+</linearGradient>
+<radialGradient id="h" cx=".5" cy=".4" r=".6">
+<stop offset="0" stop-color="#3b2110"/><stop offset="1" stop-color="#5a3315"/>
+</radialGradient>
+<radialGradient id="g" cx=".35" cy=".3" r=".7">
+<stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+<stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+</radialGradient>
+</defs><rect width="64" height="72" fill="url(#w)"/><ellipse cx="32" cy="30" rx="25" ry="22" fill="url(#h)"/><circle cx="36.0" cy="30.0" r="6.0" fill="#8ecae6" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="36.0" cy="30.0" r="6.0" fill="url(#g)"/><circle cx="27.3" cy="34.2" r="6.0" fill="#2a9d8f" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="27.3" cy="34.2" r="6.0" fill="url(#g)"/><circle cx="34.1" cy="22.8" r="6.0" fill="#e63946" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="34.1" cy="22.8" r="6.0" fill="url(#g)"/><circle cx="39.0" cy="36.6" r="6.0" fill="#90be6d" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="39.0" cy="36.6" r="6.0" fill="url(#g)"/><circle cx="20.6" cy="26.8" r="6.0" fill="#f4a261" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="20.6" cy="26.8" r="6.0" fill="url(#g)"/><circle cx="42.7" cy="23.5" r="6.0" fill="#f8f9fa" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="42.7" cy="23.5" r="6.0" fill="url(#g)"/><circle cx="27.1" cy="41.2" r="6.0" fill="#c77dff" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="27.1" cy="41.2" r="6.0" fill="url(#g)"/><circle cx="23.1" cy="19.5" r="6.0" fill="#90be6d" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="23.1" cy="19.5" r="6.0" fill="url(#g)"/><circle cx="46.2" cy="36.9" r="6.0" fill="#c77dff" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="46.2" cy="36.9" r="6.0" fill="url(#g)"/><ellipse cx="32" cy="30" rx="28" ry="25" fill="none" stroke="#ffd166" stroke-width="3"/><ellipse cx="32" cy="30" rx="30.5" ry="27.5" fill="none" stroke="#ffd166" stroke-opacity=".35" stroke-width="2"/><rect x="21" y="54" width="22" height="15" rx="7" fill="#1b1b1b" fill-opacity=".8"/><text x="32" y="65.5" font-family="Verdana,sans-serif" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">9</text></svg>

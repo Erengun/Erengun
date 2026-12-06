@@ -1,0 +1,24 @@
+{
+  "pits": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    0
+  ],
+  "turn": 1,
+  "move": 1,
+  "winner": null,
+  "last": null,
+  "history": [],
+  "games_finished": 0
+}

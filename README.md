@@ -1,16 +1,51 @@
-## Yo 👋
+# Hi, I'm Eren 👋
 
-I'm Eren, a passionate coder and **open-source enthusiast** with a love for building mobile and web apps. I received my Computer Science education at [Ecole 42](https://42.fr/en/what-is-42/42-program-explained/), which laid a strong foundation for my tech journey.
+Software developer and open-source contributor. I start from the problem, not the language: C at [École 42](https://42.fr/en/what-is-42/42-program-explained/), then Dart, Go and Rust, now applied AI and forward deployed engineering (FDE). Lately I'm building a supervision agent, where Claude Code and Codex do the work and an independent QA layer checks it.
 
-You'll find here some of my projects and packages that highlight my skills and interests, particularly within the Flutter ecosystem. Whether it’s developing innovative solutions or contributing to the open-source community, I’m always excited to explore new technologies and collaborate on impactful projects.
+<samp><a href="https://erengun.dev">website</a> · <a href="https://tr.linkedin.com/in/erengun">linkedin</a> · <a href="https://substack.com/@erengundev">substack</a></samp>
 
-### Reach me
+**Open source**
 
-[![LinkedIn Badge](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://tr.linkedin.com/in/erengun) [![Website Badge](https://img.shields.io/badge/Website-0A0A0A?style=for-the-badge&logo=google-chrome&logoColor=white)](https://erengun.dev)
+- **[Cached Network Image CE](https://github.com/Erengun/flutter_cached_network_image_ce)**: I maintain it; 175,000+ downloads a month
+- **[Elek](https://github.com/Erengun/elek)**: makes Dart test loops up to 107× faster
+- **[Rider](https://github.com/Erengun/Rider)**: Go CLI that renames and rebrands a Flutter app in one command
 
-### Collaborate with me
+<!-- MANGALA:START -->
+<a id="mangala"></a>
+### Did you know a README can be alive? Try Mangala 👇
 
-If you're interested in collaborating on a project or need help with something, feel free to reach out to me. I'm always happy to learn from others and contribute to the open-source community.
+<p align="center">This is a real game of <a href="https://tr.wikipedia.org/wiki/Mangala">Mangala</a>, the Turkish stone game, shared by everyone who visits this page.<br>
+<sub>Click a glowing pit to make your move. It opens an issue; hit <b>Submit</b> and a GitHub Action plays it and updates the board for the next visitor.</sub></p>
+
+<table align="center">
+<tr><td rowspan="2" align="center"><a href="#mangala"><img src="mangala/img/store-0.svg" width="64" alt="Player 2 store: 0 stones" title="Player 2 store: 0 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 6: 4 stones" title="Player 2 pit 6: 4 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 5: 4 stones" title="Player 2 pit 5: 4 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 4: 4 stones" title="Player 2 pit 4: 4 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 3: 4 stones" title="Player 2 pit 3: 4 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 2: 4 stones" title="Player 2 pit 2: 4 stones"></a></td><td align="center"><a href="#mangala"><img src="mangala/img/pit-4.svg" width="64" alt="Player 2 pit 1: 4 stones" title="Player 2 pit 1: 4 stones"></a></td><td rowspan="2" align="center"><a href="#mangala"><img src="mangala/img/store-0.svg" width="64" alt="Player 1 store: 0 stones" title="Player 1 store: 0 stones"></a></td></tr>
+<tr><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C1&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 1: 4 stones" title="Player 1 pit 1: 4 stones"></a></td><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C2&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 2: 4 stones" title="Player 1 pit 2: 4 stones"></a></td><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C3&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 3: 4 stones" title="Player 1 pit 3: 4 stones"></a></td><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C4&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 4: 4 stones" title="Player 1 pit 4: 4 stones"></a></td><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C5&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 5: 4 stones" title="Player 1 pit 5: 4 stones"></a></td><td align="center"><a href="https://github.com/Erengun/Erengun/issues/new?title=mangala%7Cmove%201%7Cp1%7C6&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A.%20You%20don%27t%20need%20to%20type%20anything.%20A%20bot%20plays%20your%20move%20and%20updates%20the%20README%20within%20a%20minute."><img src="mangala/img/pit-4-on.svg" width="64" alt="Player 1 pit 6: 4 stones" title="Player 1 pit 6: 4 stones"></a></td></tr>
+</table>
+
+<p align="center"><b>Move 1: Player 1 ⬇️ (bottom) to play.</b> Click one of the glowing pits.</p>
+
+<details>
+<summary>How to play</summary>
+
+- Each pit starts with 4 stones. Pits are numbered 1 to 6 from each player's own left. Stones move counter-clockwise.
+- Pick up every stone in one of your pits. Drop the first back into the same pit, then one into each pit after it. A pit holding a single stone just moves it to the next pit.
+- Your own store gets a stone when you pass it; the opponent's store is skipped.
+- **Last stone in your store**: you play again.
+- **Last stone makes an opponent's pit even**: you capture every stone in it.
+- **Last stone lands in an empty pit on your side**: you capture it plus everything in the pit opposite.
+- When one side runs out of stones, the game ends and that player also takes all stones left on the other side. Most stones in the store wins.
+
+</details>
+
+<details>
+<summary>Recent moves</summary>
+
+| # | Player | Side | Pit | Result |
+|---|---|---|---|---|
+| - | - | - | - | - |
+
+</details>
+<!-- MANGALA:END -->
 
 ![Metrics](/github-metrics.svg)
 

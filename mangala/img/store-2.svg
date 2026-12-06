@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="152" viewBox="0 0 64 152"><defs>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a0612b"/><stop offset="1" stop-color="#7a4419"/>
+</linearGradient>
+<radialGradient id="h" cx=".5" cy=".4" r=".6">
+<stop offset="0" stop-color="#3b2110"/><stop offset="1" stop-color="#5a3315"/>
+</radialGradient>
+<radialGradient id="g" cx=".35" cy=".3" r=".7">
+<stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+<stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+</radialGradient>
+</defs><rect width="64" height="152" fill="url(#w)"/><rect x="7" y="8" width="50" height="118" rx="24" fill="url(#h)"/><circle cx="40.4" cy="63.4" r="6.0" fill="#f8f9fa" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="40.4" cy="63.4" r="6.0" fill="url(#g)"/><circle cx="21.7" cy="98.6" r="6.0" fill="#ff8fab" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><circle cx="21.7" cy="98.6" r="6.0" fill="url(#g)"/><rect x="21" y="133" width="22" height="15" rx="7" fill="#1b1b1b" fill-opacity=".8"/><text x="32" y="144.5" font-family="Verdana,sans-serif" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">2</text></svg>

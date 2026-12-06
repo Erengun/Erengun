@@ -1,0 +1,67 @@
+name: Mangala
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  move:
+    # An expression, not shell, so the title can't inject commands.
+    if: startsWith(github.event.issue.title, 'mangala|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Play the move
+        id: play
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          PLAYER: ${{ github.event.issue.user.login }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Reset to the latest main and replay the move until the push wins.
+          # A move that lost a race is re-checked against fresh state and is
+          # rejected as out of date instead of conflicting.
+          result() {
+            { echo "ok=$1"; echo "message<<MANGALA_EOF"; echo "$2"; echo "MANGALA_EOF"; } >> "$GITHUB_OUTPUT"
+          }
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            set +e
+            MSG=$(python3 mangala/game.py play "$TITLE" "$PLAYER")
+            RC=$?
+            set -e
+            if [ "$RC" -eq 3 ]; then result false "$MSG"; exit 0; fi
+            if [ "$RC" -ne 0 ]; then result false "The game script crashed."; exit 1; fi
+            git add README.md mangala/state.json
+            git commit -m "mangala: move by @$PLAYER (#$ISSUE)"
+            if git push origin HEAD:main; then result true "$MSG"; exit 0; fi
+            echo "Push lost a race, retrying ($attempt)..."
+            sleep $((attempt * 3))
+          done
+          result false "The board was busy and the move couldn't be saved. Please try again."
+
+      - name: Reply and close the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.play.outputs.ok }}
+          MESSAGE: ${{ steps.play.outputs.message }}
+        run: |
+          if [ "$OK" = "true" ]; then
+            BODY="✅ $MESSAGE
+
+          See the board: https://github.com/${{ github.repository }}#mangala"
+          else
+            BODY="❌ ${MESSAGE:-Something went wrong while playing this move.}"
+          fi
+          gh issue comment "$ISSUE" --repo "${{ github.repository }}" --body "$BODY"
+          gh issue close "$ISSUE" --repo "${{ github.repository }}"
