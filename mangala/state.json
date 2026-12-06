@@ -5,20 +5,36 @@
     4,
     4,
     4,
-    4,
-    0,
-    4,
-    4,
+    1,
+    1,
+    5,
+    5,
     4,
     4,
     4,
     4,
     0
   ],
-  "turn": 1,
-  "move": 1,
+  "turn": 2,
+  "move": 2,
   "winner": null,
-  "last": null,
-  "history": [],
+  "last": {
+    "move": 1,
+    "user": "Erengun",
+    "player": 1,
+    "pit": 6,
+    "notes": "",
+    "at": "2026-12-06T09:05:37+00:00"
+  },
+  "history": [
+    {
+      "move": 1,
+      "user": "Erengun",
+      "player": 1,
+      "pit": 6,
+      "notes": "",
+      "at": "2026-12-06T09:05:37+00:00"
+    }
+  ],
   "games_finished": 0
 }
