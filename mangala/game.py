@@ -77,6 +77,7 @@ def apply_move(state, k):
             pits[i] += 1
             stones -= 1
 
+    state["trace"] = {"from": start, "land": i}
     notes = []
     again = False
     if i == STORE[p]:
@@ -125,15 +126,73 @@ def issue_link(title):
             f"title={quote(title)}&body={body}")
 
 
+def preview(state, i):
+    """What playing pit i would do: (short hint, sentence for the tooltip)."""
+    import copy
+    s = copy.deepcopy(state)
+    p = s["turn"]
+    before = s["pits"][STORE[p]]
+    notes = apply_move(s, i - (p - 1) * 7 + 1)
+    gain = s["pits"][STORE[p]] - before
+    again = s["winner"] is None and s["turn"] == p
+    captured = "captured" in notes
+    short, long = [], []
+    if gain:
+        short.append(f"+{gain}")
+        long.append(f"puts {gain} stone{'s' if gain > 1 else ''} in your store")
+    if captured:
+        long.append("captures")
+    if again:
+        short.append("↻")
+        long.append("you go again")
+    if s["winner"] is not None:
+        short.append("🏁")
+        long.append("ends the game")
+    if not short:
+        return "·", "no stones for your store"
+    return " ".join(short), ", ".join(long)
+
+
+def last_mark(state, i):
+    """'land' if the last stone of the previous move ended in index i,
+    'from' if i is the pit that was played, else None.  Old states without
+    last["from"] / last["land"] get no highlight."""
+    last = state.get("last") or {}
+    if last.get("land") == i:
+        return "land"
+    if last.get("from") == i:
+        return "from"
+    return None
+
+
+def pit_image(state, i):
+    """File name for pit i: pit-N[-from|-land][-on].svg"""
+    n = state["pits"][i]
+    playable = (state["winner"] is None and owner(i) == state["turn"]
+                and n > 0)
+    mark = last_mark(state, i)
+    return (f"pit-{n}{'-' + mark if mark else ''}"
+            f"{'-on' if playable else ''}.svg")
+
+
+def store_image(state, p):
+    """File name for player p's store: store-N[-land].svg"""
+    i = STORE[p]
+    land = last_mark(state, i) == "land"
+    return f"store-{state['pits'][i]}{'-land' if land else ''}.svg"
+
+
 def pit_cell(state, i):
     n = state["pits"][i]
     p = owner(i)
     k = i - (p - 1) * 7 + 1
     playable = state["winner"] is None and p == state["turn"] and n > 0
-    img = f"mangala/img/pit-{n}{'-on' if playable else ''}.svg"
+    img = f"mangala/img/{pit_image(state, i)}"
     href = (issue_link(f"mangala|move {state['move']}|p{p}|{k}")
             if playable else "#mangala")
     alt = f"Player {p} pit {k}: {n} stones"
+    if playable:
+        alt += f". Play it: {preview(state, i)[1]}"
     return (f'<td align="center"><a href="{href}">'
             f'<img src="{img}" width="64" alt="{alt}" title="{alt}"></a></td>')
 
@@ -142,23 +201,47 @@ def store_cell(state, p):
     n = state["pits"][STORE[p]]
     alt = f"Player {p} store: {n} stones"
     return (f'<td rowspan="2" align="center"><a href="#mangala">'
-            f'<img src="mangala/img/store-{n}.svg" width="64" alt="{alt}" '
+            f'<img src="mangala/img/{store_image(state, p)}" width="64" alt="{alt}" '
             f'title="{alt}"></a></td>')
 
 
 def render(state):
-    top = "".join(pit_cell(state, i) for i in range(12, 6, -1))
-    bottom = "".join(pit_cell(state, i) for i in range(0, 6))
+    top_idx, bottom_idx = range(12, 6, -1), range(0, 6)
+    top = "".join(pit_cell(state, i) for i in top_idx)
+    bottom = "".join(pit_cell(state, i) for i in bottom_idx)
+    live = state["winner"] is None
+
+    def label(p):
+        where = "store on the left" if p == 2 else "store on the right"
+        arrow = "⬆️" if p == 2 else "⬇️"
+        if live and state["turn"] == p:
+            text = f"▶ <b>Player {p}</b> {arrow} to move · {where}"
+        else:
+            text = f"Player {p} {arrow} · {where}"
+        return f'<tr><td colspan="8" align="center"><sub>{text}</sub></td></tr>\n'
+
+    def hints(idx):
+        cells = "".join(
+            f'<td align="center"><sub><b>{preview(state, i)[0]}</b></sub></td>'
+            if state["pits"][i] else '<td></td>'
+            for i in idx)
+        return f'<tr><td></td>{cells}<td></td></tr>\n'
+
+    p2_hints = hints(top_idx) if live and state["turn"] == 2 else ""
+    p1_hints = hints(bottom_idx) if live and state["turn"] == 1 else ""
     board = (
         '<table align="center">\n'
-        f'<tr>{store_cell(state, 2)}{top}{store_cell(state, 1)}</tr>\n'
-        f'<tr>{bottom}</tr>\n'
-        '</table>'
+        + label(2) + p2_hints
+        + f'<tr>{store_cell(state, 2)}{top}{store_cell(state, 1)}</tr>\n'
+        + f'<tr>{bottom}</tr>\n'
+        + p1_hints + label(1)
+        + '</table>'
     )
 
     if state["winner"] is None:
-        status = (f"<b>Move {state['move']}: {NAMES[state['turn']]} to play.</b> "
-                  "Click one of the glowing pits.")
+        status = (f"<b>Move {state['move']}: {NAMES[state['turn']]} to play.</b><br>"
+                  "<sub>Under each glowing pit: stones it adds to your store,"
+                  " <b>↻</b> = you go again, <b>·</b> = nothing for your store.</sub>")
     else:
         w = state["winner"]
         result = "It's a draw!" if w == 0 else f"🏆 <b>{NAMES[w]} wins!</b>"
@@ -168,7 +251,7 @@ def render(state):
     last = state.get("last")
     last_line = ""
     if last:
-        last_line = (f"\n<p align=\"center\"><sub>Last move: @{last['user']} "
+        last_line = (f"\n<p align=\"center\"><sub>Last move (marked on the board): @{last['user']} "
                      f"played Player {last['player']} pit {last['pit']}"
                      f"{' (' + last['notes'] + ')' if last['notes'] else ''}"
                      f"</sub></p>\n")
@@ -190,8 +273,14 @@ def render(state):
 
 <p align="center">{status}</p>
 {last_line}
+<p align="center"><sub>
+1️⃣ Click a glowing pit: its stones are dropped one by one into the next pits, counter-clockwise.<br>
+2️⃣ Last stone in <b>your store</b>? You go again.<br>
+3️⃣ Last stone makes an opponent's pit <b>even</b>, or lands in an <b>empty pit on your side</b>? You capture.
+</sub></p>
+
 <details>
-<summary>How to play</summary>
+<summary>Full rules</summary>
 
 - Each pit starts with 4 stones. Pits are numbered 1 to 6 from each player's own left. Stones move counter-clockwise.
 - Pick up every stone in one of your pits. Drop the first back into the same pit, then one into each pit after it. A pit holding a single stone just moves it to the next pit.
@@ -272,7 +361,9 @@ def play(title, user):
     except ValueError as e:
         return False, str(e)
 
+    trace = state.pop("trace", {})
     entry = {"move": move, "user": user, "player": p, "pit": k, "notes": notes,
+             "from": trace.get("from"), "land": trace.get("land"),
              "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     state["history"].append(entry)
     state["last"] = entry

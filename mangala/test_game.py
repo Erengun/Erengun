@@ -111,6 +111,21 @@ class Rules(unittest.TestCase):
             self.assertIsNotNone(s["winner"])
 
 
+class Previews(unittest.TestCase):
+    def test_opening_previews(self):
+        s = game.new_state()
+        self.assertEqual(game.preview(s, 3)[0], "+1 ↻")    # pit 4 ends in store
+        self.assertEqual(game.preview(s, 0)[0], "·")       # pit 1 stays on own side
+        self.assertEqual(game.preview(s, 5)[0], "+1")      # pit 6 passes the store
+        self.assertEqual(s, game.new_state())               # preview doesn't mutate
+
+    def test_capture_preview(self):
+        s = board([1, 0, 0, 0, 0, 4], 0, [1, 3, 1, 1, 1, 1], 0)
+        short, long = game.preview(s, 5)
+        self.assertEqual(short, "+5")
+        self.assertIn("captures", long)
+
+
 class Issues(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -131,6 +146,13 @@ class Issues(unittest.TestCase):
         self.assertTrue(text.startswith("hi\n") and text.endswith("bye\n"))
         self.assertIn("@alice", text)
         self.assertIn("mangala%7Cmove%202%7Cp2%7C", text)
+
+    def test_move_records_from_and_land(self):
+        game.play("mangala|move 1|p1|4", "alice")
+        last = game.load()["last"]
+        self.assertEqual((last["from"], last["land"]), (3, 6))
+        self.assertNotIn("trace", game.load())
+        self.assertIn("store-1-land.svg", open(game.README).read())
 
     def test_stale_and_wrong_side(self):
         game.play("mangala|move 1|p1|1", "alice")
