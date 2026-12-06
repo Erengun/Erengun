@@ -5,8 +5,8 @@
     4,
     4,
     4,
-    1,
-    1,
+    0,
+    2,
     5,
     5,
     4,
@@ -16,17 +16,60 @@
     1
   ],
   "turn": 1,
-  "move": 3,
+  "move": 4,
   "winner": null,
   "last": {
-    "move": 2,
+    "move": 3,
     "user": "Erengun",
-    "player": 2,
+    "player": 1,
     "pit": 6,
-    "notes": "",
-    "from": 12,
-    "land": 1,
-    "at": "2026-12-06T09:17:19+00:00"
+    "notes": "landed in the store, plays again",
+    "at": "2026-12-06T09:38:00+00:00",
+    "from": 5,
+    "land": 6,
+    "before": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      1,
+      1,
+      5,
+      5,
+      4,
+      4,
+      4,
+      1,
+      1
+    ],
+    "steps": [
+      [
+        "pick",
+        5,
+        1
+      ],
+      [
+        "drop",
+        6
+      ]
+    ],
+    "after": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      0,
+      2,
+      5,
+      5,
+      4,
+      4,
+      4,
+      1,
+      1
+    ]
   },
   "history": [
     {
@@ -46,6 +89,14 @@
       "from": 12,
       "land": 1,
       "at": "2026-12-06T09:17:19+00:00"
+    },
+    {
+      "move": 3,
+      "user": "Erengun",
+      "player": 1,
+      "pit": 6,
+      "notes": "landed in the store, plays again",
+      "at": "2026-12-06T09:38:00+00:00"
     }
   ],
   "games_finished": 0
