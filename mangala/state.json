@@ -3,10 +3,10 @@
     4,
     4,
     4,
-    1,
-    5,
-    5,
-    1,
+    4,
+    4,
+    4,
+    0,
     4,
     4,
     4,
@@ -16,25 +16,9 @@
     0
   ],
   "turn": 1,
-  "move": 2,
+  "move": 1,
   "winner": null,
-  "last": {
-    "move": 1,
-    "user": "Erengun",
-    "player": 1,
-    "pit": 4,
-    "notes": "landed in the store, plays again",
-    "at": "2026-12-06T08:51:51+00:00"
-  },
-  "history": [
-    {
-      "move": 1,
-      "user": "Erengun",
-      "player": 1,
-      "pit": 4,
-      "notes": "landed in the store, plays again",
-      "at": "2026-12-06T08:51:51+00:00"
-    }
-  ],
+  "last": null,
+  "history": [],
   "games_finished": 0
 }
