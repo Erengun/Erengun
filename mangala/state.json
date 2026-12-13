@@ -10,57 +10,24 @@
     0,
     5,
     4,
-    4,
     1,
     2,
-    8
+    3,
+    9
   ],
   "turn": 2,
-  "move": 8,
+  "move": 9,
   "winner": null,
   "last": {
-    "move": 7,
-    "user": "Erengun",
-    "player": 1,
-    "pit": 5,
-    "notes": "landed in an empty pit, captured 1",
-    "at": "2026-12-07T11:39:31+00:00",
-    "from": 4,
-    "land": 5,
+    "move": 8,
+    "user": "Ettatar",
+    "player": 2,
+    "pit": 4,
+    "notes": "landed in the store, plays again",
+    "at": "2026-12-13T18:46:21+00:00",
+    "from": 10,
+    "land": 13,
     "before": [
-      0,
-      5,
-      4,
-      4,
-      1,
-      0,
-      10,
-      0,
-      5,
-      4,
-      4,
-      1,
-      2,
-      8
-    ],
-    "steps": [
-      [
-        "pick",
-        4,
-        1
-      ],
-      [
-        "drop",
-        5
-      ],
-      [
-        "capture",
-        5,
-        6,
-        1
-      ]
-    ],
-    "after": [
       0,
       5,
       4,
@@ -75,6 +42,45 @@
       1,
       2,
       8
+    ],
+    "steps": [
+      [
+        "pick",
+        10,
+        4
+      ],
+      [
+        "drop",
+        10
+      ],
+      [
+        "drop",
+        11
+      ],
+      [
+        "drop",
+        12
+      ],
+      [
+        "drop",
+        13
+      ]
+    ],
+    "after": [
+      0,
+      5,
+      4,
+      4,
+      0,
+      0,
+      11,
+      0,
+      5,
+      4,
+      1,
+      2,
+      3,
+      9
     ]
   },
   "history": [
@@ -135,6 +141,14 @@
       "pit": 5,
       "notes": "landed in an empty pit, captured 1",
       "at": "2026-12-07T11:39:31+00:00"
+    },
+    {
+      "move": 8,
+      "user": "Ettatar",
+      "player": 2,
+      "pit": 4,
+      "notes": "landed in the store, plays again",
+      "at": "2026-12-13T18:46:21+00:00"
     }
   ],
   "games_finished": 0
