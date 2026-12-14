@@ -2,11 +2,11 @@
   "pits": [
     0,
     5,
-    4,
     1,
-    1,
+    2,
+    2,
     0,
-    13,
+    14,
     0,
     1,
     5,
@@ -15,26 +15,26 @@
     4,
     9
   ],
-  "turn": 1,
-  "move": 12,
+  "turn": 2,
+  "move": 13,
   "winner": null,
   "last": {
-    "move": 11,
+    "move": 12,
     "user": "Erengun",
     "player": 1,
-    "pit": 6,
-    "notes": "landed in the store, plays again",
-    "at": "2026-12-14T11:50:04+00:00",
-    "from": 5,
-    "land": 6,
+    "pit": 3,
+    "notes": "landed in an empty pit, captured 1",
+    "at": "2026-12-14T11:57:02+00:00",
+    "from": 2,
+    "land": 5,
     "before": [
       0,
       5,
       4,
       1,
       1,
-      1,
-      12,
+      0,
+      13,
       0,
       1,
       5,
@@ -46,22 +46,40 @@
     "steps": [
       [
         "pick",
-        5,
-        1
+        2,
+        4
       ],
       [
         "drop",
-        6
+        2
+      ],
+      [
+        "drop",
+        3
+      ],
+      [
+        "drop",
+        4
+      ],
+      [
+        "drop",
+        5
+      ],
+      [
+        "capture",
+        5,
+        6,
+        1
       ]
     ],
     "after": [
       0,
       5,
-      4,
       1,
-      1,
+      2,
+      2,
       0,
-      13,
+      14,
       0,
       1,
       5,
@@ -161,6 +179,14 @@
       "pit": 6,
       "notes": "landed in the store, plays again",
       "at": "2026-12-14T11:50:04+00:00"
+    },
+    {
+      "move": 12,
+      "user": "Erengun",
+      "player": 1,
+      "pit": 3,
+      "notes": "landed in an empty pit, captured 1",
+      "at": "2026-12-14T11:57:02+00:00"
     }
   ],
   "games_finished": 0
