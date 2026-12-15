@@ -1,7 +1,7 @@
 {
   "pits": [
+    1,
     0,
-    5,
     1,
     2,
     2,
@@ -12,67 +12,22 @@
     5,
     2,
     3,
-    4,
-    9
+    1,
+    16
   ],
-  "turn": 2,
-  "move": 13,
+  "turn": 1,
+  "move": 14,
   "winner": null,
   "last": {
-    "move": 12,
-    "user": "Erengun",
-    "player": 1,
-    "pit": 3,
-    "notes": "landed in an empty pit, captured 1",
-    "at": "2026-12-14T11:57:02+00:00",
-    "from": 2,
-    "land": 5,
+    "move": 13,
+    "user": "Ettatar",
+    "player": 2,
+    "pit": 6,
+    "notes": "made it even, captured 6",
+    "at": "2026-12-15T15:04:57+00:00",
+    "from": 12,
+    "land": 1,
     "before": [
-      0,
-      5,
-      4,
-      1,
-      1,
-      0,
-      13,
-      0,
-      1,
-      5,
-      2,
-      3,
-      4,
-      9
-    ],
-    "steps": [
-      [
-        "pick",
-        2,
-        4
-      ],
-      [
-        "drop",
-        2
-      ],
-      [
-        "drop",
-        3
-      ],
-      [
-        "drop",
-        4
-      ],
-      [
-        "drop",
-        5
-      ],
-      [
-        "capture",
-        5,
-        6,
-        1
-      ]
-    ],
-    "after": [
       0,
       5,
       1,
@@ -87,6 +42,51 @@
       3,
       4,
       9
+    ],
+    "steps": [
+      [
+        "pick",
+        12,
+        4
+      ],
+      [
+        "drop",
+        12
+      ],
+      [
+        "drop",
+        13
+      ],
+      [
+        "drop",
+        0
+      ],
+      [
+        "drop",
+        1
+      ],
+      [
+        "capture",
+        1,
+        13,
+        6
+      ]
+    ],
+    "after": [
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      14,
+      0,
+      1,
+      5,
+      2,
+      3,
+      1,
+      16
     ]
   },
   "history": [
@@ -187,6 +187,14 @@
       "pit": 3,
       "notes": "landed in an empty pit, captured 1",
       "at": "2026-12-14T11:57:02+00:00"
+    },
+    {
+      "move": 13,
+      "user": "Ettatar",
+      "player": 2,
+      "pit": 6,
+      "notes": "made it even, captured 6",
+      "at": "2026-12-15T15:04:57+00:00"
     }
   ],
   "games_finished": 0
