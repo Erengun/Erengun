@@ -1,35 +1,35 @@
 {
   "pits": [
-    1,
+    0,
     0,
     1,
     2,
     2,
     0,
-    14,
+    18,
     0,
     1,
     5,
     2,
-    3,
+    0,
     1,
     16
   ],
-  "turn": 1,
-  "move": 14,
+  "turn": 2,
+  "move": 15,
   "winner": null,
   "last": {
-    "move": 13,
-    "user": "Ettatar",
-    "player": 2,
-    "pit": 6,
-    "notes": "made it even, captured 6",
-    "at": "2026-12-15T15:04:57+00:00",
-    "from": 12,
+    "move": 14,
+    "user": "Erengun",
+    "player": 1,
+    "pit": 1,
+    "notes": "landed in an empty pit, captured 4",
+    "at": "2026-12-16T11:09:41+00:00",
+    "from": 0,
     "land": 1,
     "before": [
+      1,
       0,
-      5,
       1,
       2,
       2,
@@ -40,26 +40,14 @@
       5,
       2,
       3,
-      4,
-      9
+      1,
+      16
     ],
     "steps": [
       [
         "pick",
-        12,
-        4
-      ],
-      [
-        "drop",
-        12
-      ],
-      [
-        "drop",
-        13
-      ],
-      [
-        "drop",
-        0
+        0,
+        1
       ],
       [
         "drop",
@@ -68,23 +56,29 @@
       [
         "capture",
         1,
-        13,
-        6
+        6,
+        1
+      ],
+      [
+        "capture",
+        11,
+        6,
+        3
       ]
     ],
     "after": [
-      1,
+      0,
       0,
       1,
       2,
       2,
       0,
-      14,
+      18,
       0,
       1,
       5,
       2,
-      3,
+      0,
       1,
       16
     ]
@@ -195,6 +189,14 @@
       "pit": 6,
       "notes": "made it even, captured 6",
       "at": "2026-12-15T15:04:57+00:00"
+    },
+    {
+      "move": 14,
+      "user": "Erengun",
+      "player": 1,
+      "pit": 1,
+      "notes": "landed in an empty pit, captured 4",
+      "at": "2026-12-16T11:09:41+00:00"
     }
   ],
   "games_finished": 0
