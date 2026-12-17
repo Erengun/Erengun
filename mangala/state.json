@@ -9,23 +9,23 @@
     18,
     0,
     1,
-    5,
-    2,
-    0,
-    0,
-    17
+    1,
+    3,
+    1,
+    1,
+    18
   ],
   "turn": 2,
-  "move": 16,
+  "move": 17,
   "winner": null,
   "last": {
-    "move": 15,
+    "move": 16,
     "user": "Ettatar",
     "player": 2,
-    "pit": 6,
+    "pit": 3,
     "notes": "landed in the store, plays again",
-    "at": "2026-12-17T20:26:41+00:00",
-    "from": 12,
+    "at": "2026-12-17T20:27:27+00:00",
+    "from": 9,
     "land": 13,
     "before": [
       0,
@@ -40,14 +40,30 @@
       5,
       2,
       0,
-      1,
-      16
+      0,
+      17
     ],
     "steps": [
       [
         "pick",
-        12,
-        1
+        9,
+        5
+      ],
+      [
+        "drop",
+        9
+      ],
+      [
+        "drop",
+        10
+      ],
+      [
+        "drop",
+        11
+      ],
+      [
+        "drop",
+        12
       ],
       [
         "drop",
@@ -64,11 +80,11 @@
       18,
       0,
       1,
-      5,
-      2,
-      0,
-      0,
-      17
+      1,
+      3,
+      1,
+      1,
+      18
     ]
   },
   "history": [
@@ -193,6 +209,14 @@
       "pit": 6,
       "notes": "landed in the store, plays again",
       "at": "2026-12-17T20:26:41+00:00"
+    },
+    {
+      "move": 16,
+      "user": "Ettatar",
+      "player": 2,
+      "pit": 3,
+      "notes": "landed in the store, plays again",
+      "at": "2026-12-17T20:27:27+00:00"
     }
   ],
   "games_finished": 0
